@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sales-research-agent"
+version = "0.1.0"
+description = "A conversational AI agent that researches companies and generates sales briefs"
+requires-python = ">=3.11"
+dependencies = [
+    "langgraph==0.2.73",
+    "langchain==0.3.19",
+    "langchain-community==0.3.18",
+    "langchain-ollama==0.2.3",
+    "firecrawl-py==1.9.0",
+    "crawlee[playwright]==1.7.0",
+    "tavily-python==0.5.0",
+    "google-search-results==2.4.2",
+    "qdrant-client==1.13.3",
+    "fastembed==0.4.2",
+    "sentence-transformers==3.4.1",
+    "chainlit==2.4.400",
+    "hypothesis==6.130.5",
+    "pytest==8.3.5",
+    "pytest-asyncio==0.25.3",
+    "sniffio>=1.3.1",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["agent*", "chat*"]
